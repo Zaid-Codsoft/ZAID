@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Calendar, Tag } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calendar, Download, Tag } from "lucide-react";
 
 import { getAllProjectSlugs, getAllProjects, getProjectBySlug } from "@/lib/projects";
 import { Badge } from "@/components/ui/badge";
@@ -87,12 +87,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </div>
               </div>
 
-              {(project.liveUrl || project.repoUrl) && (
+              {(project.liveUrl || project.downloadUrl || project.repoUrl) && (
                 <div className="flex shrink-0 gap-3">
                   {project.liveUrl && (
                     <Button nativeButton={false} render={<a href={project.liveUrl} target="_blank" rel="noopener noreferrer" />}>
                       Visit live site
                       <ArrowUpRight data-icon="inline-end" />
+                    </Button>
+                  )}
+                  {project.downloadUrl && (
+                    <Button nativeButton={false} render={<a href={project.downloadUrl} target="_blank" rel="noopener noreferrer" />}>
+                      <Download data-icon="inline-start" className="size-4" />
+                      Download
                     </Button>
                   )}
                   {project.repoUrl && (
@@ -134,6 +140,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <dd className="mt-0.5 font-medium text-foreground">{project.year}</dd>
               </div>
             </dl>
+
+            {project.installSteps && project.installSteps.length > 0 && (
+              <div className="rounded-xl border border-border bg-card p-5">
+                <h2 className="font-heading text-sm font-semibold text-foreground">How to install</h2>
+                <ol className="mt-3 flex flex-col gap-3 text-sm text-muted-foreground">
+                  {project.installSteps.map((step, index) => (
+                    <li key={step} className="flex gap-2.5">
+                      <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                        {index + 1}
+                      </span>
+                      <span className="leading-relaxed">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
         </Reveal>
       </section>

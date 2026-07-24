@@ -9,6 +9,10 @@ export interface ProjectData {
   techStack: string[];
   liveUrl?: string;
   repoUrl?: string;
+  /** For downloadable artifacts (e.g. browser extension zips) instead of a hosted site. */
+  downloadUrl?: string;
+  /** Short numbered "how to install" steps, shown when `downloadUrl` is set. */
+  installSteps?: string[];
   featured?: boolean;
 }
 
@@ -69,5 +73,24 @@ export const projects: ProjectData[] = [
     year: "2026",
     techStack: ["React", "Next.js", "Node.js", "Tailwind CSS"],
     liveUrl: "https://growcycle.com/",
+  },
+  {
+    slug: "dark-sheild",
+    title: "Dark Pattern Shield",
+    tagline: "A browser extension that flags manipulative shopping UI in real time",
+    description:
+      "Dark Pattern Shield is a Chrome extension that scans shopping sites as you browse and flags manipulative \"dark patterns\" — pre-checked add-ons, confusing decline options, fake scarcity claims, countdown timers, and hidden fees — surfacing a manipulation score and a plain-language explanation for each one it catches. Every detector can be toggled individually from the settings panel, and all scanning happens 100% locally in the browser, so nothing about your browsing ever leaves your device.",
+    category: "Browser Extension",
+    year: "2026",
+    techStack: ["JavaScript", "Chrome Extension APIs", "HTML/CSS"],
+    downloadUrl:
+      "https://github.com/Zaid-Codsoft/Dark_sheild_Extension_Zip/archive/refs/heads/main.zip",
+    installSteps: [
+      "Download and unzip the file above.",
+      'Inside the unzipped folder, find the nested zip named "Dark_Pattren_Shield_v0" and unzip it too — you\'ll see a "dist" folder inside.',
+      "Open chrome://extensions in Chrome.",
+      'Turn on "Developer mode" (top-right toggle).',
+      'Click "Load unpacked" and select the "dist" folder.',
+    ],
   },
 ];
