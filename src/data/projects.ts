@@ -93,4 +93,15 @@ export const projects: ProjectData[] = [
       'Click "Load unpacked" and select the "dist" folder.',
     ],
   },
+  {
+    slug: "no-show-sheild",
+    title: "No-Show Shield",
+    tagline: "Stop guessing which appointments will no-show",
+    description:
+      "No-Show Shield helps single-location service businesses (salons, clinics, studios) cut revenue lost to appointment no-shows. Bookings are imported from a CSV — no calendar integration required — and a transparent heuristic engine scores each one's no-show risk from factors like prior no-show history, lead time, and day/time, with plain-English reasons instead of a black box. Each risk tier gets a genuinely different response: low risk gets a standard SMS reminder, medium risk gets a confirmation-required text that escalates to a call if ignored, and high risk triggers an automated phone call plus a staff flag for manual backup or waitlist fill. Every outcome feeds back into the scoring, so it gets smarter the longer it's used.",
+    category: "SaaS Operations",
+    year: "2026",
+    techStack: ["React", "Next.js", "Node.js", "Tailwind CSS", "Twilio"],
+    liveUrl: "https://no-show-shield.vercel.app/",
+  },
 ];
