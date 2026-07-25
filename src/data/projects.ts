@@ -104,4 +104,15 @@ export const projects: ProjectData[] = [
     techStack: ["React", "Next.js", "Node.js", "Tailwind CSS", "Twilio"],
     liveUrl: "https://no-show-shield.vercel.app/",
   },
+  {
+    slug: "recall-loop",
+    title: "RecallLoop",
+    tagline: "Spaced repetition, minus the flashcard busywork",
+    description:
+      "RecallLoop turns lecture recordings, slides, or notes into a memory system that runs itself. Instead of manually building flashcards, students upload their course material and RecallLoop generates retrieval-practice questions — free-recall and cloze questions that force genuine recall rather than recognition-based trivia. A from-scratch SM-2 spaced-repetition engine reschedules every question based on how well the learner actually knows it, and ranks/balances today's reviews fairly across every course in one queue. It ships with a live, no-sign-up demo pre-loaded with real courses and reviews.",
+    category: "EdTech",
+    year: "2026",
+    techStack: ["React", "Next.js", "Node.js", "Tailwind CSS"],
+    liveUrl: "https://recall-loop.vercel.app/",
+  },
 ];
