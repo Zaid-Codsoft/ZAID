@@ -115,4 +115,15 @@ export const projects: ProjectData[] = [
     techStack: ["React", "Next.js", "Node.js", "Tailwind CSS"],
     liveUrl: "https://recall-loop.vercel.app/",
   },
+  {
+    slug: "code-review-assistant",
+    title: "Code Review Assistant",
+    tagline: "Instant, focused AI feedback on any code snippet",
+    description:
+      "Code Review Assistant gives developers fast, focused feedback on a function, class, or short snippet in any language. Paste in up to 12,000 characters of code and get back three concrete improvements plus one thing you did well — powered by AI (Groq) — in seconds. There's no sign-up and no server-side storage: submitted code is sent to Groq for analysis only, and review history is kept locally in the browser. It also ships with a clean light/dark theme.",
+    category: "Developer Tools",
+    year: "2026",
+    techStack: ["React", "Next.js", "Groq API", "Tailwind CSS"],
+    liveUrl: "https://code-reviewer-mu-two.vercel.app/",
+  },
 ];
